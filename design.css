@@ -1,0 +1,300 @@
+/* --- Base / theme --- */
+:root {
+    --bg: #813e3e;
+    --panel: #0f0f0f;
+    --muted: #9b9b9b;
+    --accent: #000000;
+}
+
+.img {
+    width: 50%;
+    height: 50%;
+    object-fit: cover;
+    /* image stretch nahi hogi, crop ho jayegi */
+    display: inline-block;
+
+}
+
+
+* {
+    box-sizing: border-box
+}
+
+html,
+body {
+    height: 100%
+}
+
+body {
+    margin: 0;
+    font-family: Inter, system-ui, -apple-system, "Segoe UI", Roboto, Arial;
+    background: var(--bg);
+    color: var(--accent);
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+}
+
+/* --- Header --- */
+.site-header {
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 64px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    padding: 0 20px;
+    background: linear-gradient(180deg, rgba(255, 255, 255, 0.03), transparent);
+    border-bottom: 1px solid rgba(255, 255, 255, 0.03);
+    z-index: 200;
+    font-size: 25px;
+    color: #00ffcc;
+}
+
+.brand {
+    font-weight: 700;
+    letter-spacing: 0.6px
+}
+
+.site-nav {
+    display: flex;
+    gap: 12px
+}
+
+.site-nav a {
+    color: var(--accent);
+    text-decoration: none;
+    font-weight: 600;
+    font-size: 20px;
+    padding: 6px 8px;
+    border-radius: 4px;
+    
+}
+
+.site-nav a:hover {
+    background: rgba(255, 255, 255, 0.02)
+}
+
+/* --- Print button --- */
+.actions button,
+.cta button {
+    background: transparent;
+    color: var(--accent);
+    border: 1px solid rgba(255, 255, 255, 0.12);
+    padding: 8px 12px;
+    border-radius: 6px;
+    cursor: pointer;
+    font-weight: 600;
+}
+
+.actions button:hover {
+    opacity: 0.9
+}
+
+/* --- Main pages (A4-like) --- */
+/* On screen: make each .page fill viewport for presentation feel.
+   For print: set to true A4 size */
+main {
+    padding-top: 84px;
+    /* header spacing */
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 18px;
+    
+}
+
+.title1 span {
+    color: #00ffcc;
+}
+
+.cta button span {
+    color: #00ffcc;
+}
+
+/*About me*/
+section h2 span {
+    color: #00ffcc;
+}
+
+section h3 span {
+    color: #00ffcc;
+}
+
+
+
+/* each page visual */
+.page-inner1 {
+    width: 100%;
+    max-width: 960px;
+    padding: 36px;
+    border-radius: 8px;
+    text-align: right;
+    
+    
+}
+.page {
+    width: 100%;
+    max-width: 960px;
+    min-height: calc(100vh - 120px);
+    background: transparent;
+    border: 1px solid rgba(255, 255, 255, 0.04);
+    padding: 36px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    box-shadow: 0 8px 30px rgba(0, 0, 0, 0.6);
+    border-radius: 8px;
+    
+    
+}
+
+/* inner content area */
+.page-inner1 {
+    max-width: 840px;
+    margin: auto;
+    
+    
+}
+
+.title1 {
+    font-size: 36px;
+    margin: 0 0 6px;
+    letter-spacing: 1px;
+}
+
+.lead {
+    color: var(--muted);
+    margin-top: 6px;
+    max-width: 30%
+}
+
+.cta {
+    margin-top: 18px
+}
+
+/* grid/card */
+.grid {
+    display: grid;
+    gap: 18px;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+}
+
+
+.grid.small {
+    grid-template-columns: repeat(auto-fit, minmax(140px, 1fr))
+}
+
+.card {
+    background: rgba(255, 255, 255, 0.02);
+    padding: 18px;
+    border-radius: 6px;
+    min-height: 120px;
+}
+
+/* Team/person */
+.person {
+    padding: 18px;
+    border-radius: 6px;
+    background: rgba(255, 255, 255, 0.02);
+    text-align: center;
+}
+
+.muted {
+    color: var(--muted);
+    font-size: 13px
+}
+
+/* page foot (page number, small) */
+.page-foot {
+    text-align: right;
+    color: var(--muted);
+    font-size: 13px;
+    margin-top: 14px;
+}
+
+/* footer */
+.site-footer {
+    text-align: center;
+    padding: 24px;
+    color: var(--muted);
+}
+
+/* --- Responsive tweaks --- */
+@media (max-width:880px) {
+    .page {
+        padding: 20px;
+        border-radius: 6px
+    }
+
+    .title {
+        font-size: 28px
+    }
+
+    .lead {
+        max-width: 100%
+    }
+
+    .site-nav {
+        display: none
+    }
+}
+
+/* --- Print rules: A4 pages --- */
+@media print {
+    :root {
+        background: #fff
+    }
+
+    body,
+    html {
+        background: #fff;
+        color: #000
+    }
+
+    .site-header,
+    .site-footer,
+    .actions {
+        display: none !important;
+    }
+
+    main {
+        padding: 0
+    }
+
+    .page {
+        width: 210mm;
+        height: 297mm;
+        max-width: unset;
+        min-height: unset;
+        box-shadow: none;
+        border: none;
+        page-break-after: always;
+        padding: 24mm;
+        color: #000;
+        background: #fff;
+        
+    }
+
+    .page-foot {
+        color: #444
+    }
+
+    .card,
+    .person {
+        background: transparent;
+        border: 1px dashed rgba(0, 0, 0, 0.08);
+    }
+
+    a::after {
+        content: " (" attr(href) ")";
+        font-size: 10px;
+    }
+
+    @page {
+        size: A4;
+        margin: 0
+    }
+}
